@@ -1,0 +1,20 @@
+site_name: Leetcode Problems
+theme:
+  name: mkdocs
+  custom_dir: theme
+  highlightjs: false
+markdown_extensions:
+  - pymdownx.highlight:
+      linenums: true
+      linenums_style: pymdownx-inline
+  - pymdownx.superfences
+  - tables
+not_in_nav: |
+  [0-9]*
+hooks:
+  - problem_index.py
+extra_css:
+  - code-line-numbers.css
+  - problem-navigation.css
+extra_javascript:
+  - copy-code.js

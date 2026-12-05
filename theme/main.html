@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% macro problem_link(target, direction, label, arrow) %}
+<a class="problem-footer__link problem-footer__link--{{ direction }}"
+   rel="{{ direction }}" href="{{ target.url | url | e }}">
+    <span class="problem-footer__text">
+        <span class="problem-footer__label">{{ label }}</span>
+        <span class="problem-footer__title">{{ target.title | e }}</span>
+    </span>
+    <span class="fa fa-arrow-{{ arrow }} problem-footer__arrow" aria-hidden="true"></span>
+</a>
+{% endmacro %}
+
+{% block footer %}
+{% set neighbors = problem_navigation.get(page.file.src_uri) if page else none %}
+{% if neighbors and (neighbors.previous or neighbors.next) %}
+<nav class="problem-footer" aria-label="Problem navigation">
+    {% if neighbors.previous %}
+    {{ problem_link(neighbors.previous, "prev", "Previous", "left") }}
+    {% endif %}
+    {% if neighbors.next %}
+    {{ problem_link(neighbors.next, "next", "Next", "right") }}
+    {% endif %}
+</nav>
+{% if config.copyright %}
+<p>{{ config.copyright }}</p>
+{% endif %}
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock %}
